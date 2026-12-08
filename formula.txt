@@ -1,0 +1,1 @@
+0-2s alarm 06:00 $ hid; VO 'AI farmed all night-how much?' Caps word-by-word bold white, yellow $=payoff, low 3rd. 3-10s 02:00/03:30/05:00 1 line ea; 11-18s 1 fail; 19-24s rehook 'it broke'; 25-30s reveal+'sell?' loops 06:00. CapCut/11Labs/AI 9:16 cut 1.5s. 3 locks daily.
