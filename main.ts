@@ -10,5 +10,12 @@ if (len < MIN_FORMULA_LENGTH || len > MAX_FORMULA_LENGTH) {
 }
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), formula, "utf8");
-console.log(`wrote ${join(outDir, "entry.txt")} (${[...formula].length} chars)`);
+const outPath = join(outDir, "entry.txt");
+writeFileSync(outPath, formula, "utf8");
+// Verify the write: read back and require byte-identical content at the
+// validated length, so a partial or altered write can never ship silently.
+const written: string = readFileSync(outPath, "utf8");
+if (written !== formula || [...written].length !== len) {
+  throw new Error(`entry.txt verification failed: expected ${len} chars, got ${[...written].length}`);
+}
+console.log(`wrote ${outPath} (${[...formula].length} chars, verified)`);
